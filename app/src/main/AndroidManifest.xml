@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+        <!-- Permissões para telefonia e gravação -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+        <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" />
+        <uses-permission android:name="android.permission.RECORD_AUDIO" />
+        <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+        <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+        <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+        <application
+            android:allowBackup="true"
+            android:label="Call Recorder"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
+            <activity android:name=".MainActivity"
+                android:exported="true">
+                <intent-filter>
+                    <action android:name="android.intent.action.MAIN" />
+                    <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+            </activity>
+
+            <!-- Nosso BroadcastReceiver (para detectar chamadas) -->
+            <receiver android:name=".CallReceiver"
+                android:enabled="true"
+                android:exported="true">
+                <intent-filter>
+                    <action android:name="android.intent.action.PHONE_STATE" />
+                    <action android:name="android.intent.action.NEW_OUTGOING_CALL" />
+                </intent-filter>
+            </receiver>
+
+            <!-- Nosso Service (gravação de chamadas) -->
+            <service android:name=".CallRecordService"
+                android:enabled="true"
+                android:exported="false" />
+        </application>
+    </manifest>
